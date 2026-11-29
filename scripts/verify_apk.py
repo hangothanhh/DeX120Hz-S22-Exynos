@@ -23,6 +23,8 @@ REQUIRED_APK_ENTRIES = (
     "AndroidManifest.xml",
     "classes.dex",
     "assets/xposed_init",
+    "assets/licenses/Shizuku-MIT.txt",
+    "assets/licenses/AndroidX-Apache-2.0.txt",
     "resources.arsc",
 )
 
@@ -34,6 +36,8 @@ REQUIRED_HOOK_DESCRIPTORS = (
     "Lcom/dex120/s22/xposed/DisplayModeHook;",
     "Lcom/dex120/s22/xposed/VirtualDisplaySyncHook;",
     "Lcom/dex120/s22/xposed/SdhmsDfsHook;",
+    "Lcom/dex120/s22/DisplayUserService;",
+    "Lrikka/shizuku/ShizukuProvider;",
 )
 FORBIDDEN_CLASS_DEF_PREFIX = "Lde/robv/android/xposed/"
 

@@ -8,8 +8,9 @@ This document inventories all upstream inspirations, compile-only API stubs, bui
 
 ## 1. Runtime & Bundled Dependencies Inside APK (`out/DeX120Hz-S22.apk`)
 
-- **Bundled third-party Java or native libraries inside `classes.dex` or `lib/`:** **0 (None)**.
-- The application only uses standard Android platform SDK APIs (`android.*`, `java.*`) and hooks into the on-device LSPosed runtime via reflection.
+- [Shizuku API](https://github.com/RikkaApps/Shizuku-API) 13.1.5 (api, aidl, shared and provider), MIT. [License](app/src/main/assets/licenses/Shizuku-MIT.txt).
+- [AndroidX Annotation](https://developer.android.com/jetpack/androidx/releases/annotation) 1.3.0, Apache 2.0. [License](app/src/main/assets/licenses/AndroidX-Apache-2.0.txt).
+- The standalone build downloads the published artifacts and checks pinned SHA-256 digests. LSPosed remains an on-device dependency.
 
 ---
 
