@@ -49,9 +49,13 @@ public final class RootShell {
     private RootShell() {}
 
     public static Result exec(String command) {
+        return execArgs("su", "-c", command);
+    }
+
+    static Result execArgs(String... arguments) {
         Process process = null;
         try {
-            process = new ProcessBuilder("su", "-c", command).start();
+            process = new ProcessBuilder(arguments).start();
             StringBuilder out = new StringBuilder();
             StringBuilder err = new StringBuilder();
 
@@ -132,7 +136,7 @@ public final class RootShell {
         StringBuilder sb = new StringBuilder();
 
         sb.append("=== 0. Device & Module Summary ===\n");
-        sb.append("module_version=1.0.2-s22-a12\n");
+        sb.append("module_version=1.1.0-dev-s22-a12\n");
         sb.append("lsposed_active=").append(ModuleStatus.isActive()).append("\n");
         Result summary = exec(
                 "echo android=$(getprop ro.build.version.release) api=$(getprop ro.build.version.sdk); "

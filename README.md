@@ -8,6 +8,8 @@
 
 **Language:** **English** | [Tiếng Việt](README.vi.md)
 
+The development build adds resolution, density, and rotation controls for the selected external display through Shizuku 13+. Refresh-rate selection still uses the existing Root and LSPosed module on the S22 Exynos Android 12 build. Results for the new controls and 120–240 Hz require hardware testing. See the [unreleased changes](CHANGELOG.md#unreleased).
+
 An **LSPosed** module and companion control app that unlocks high-refresh-rate (>60Hz, up to 120Hz depending on monitor and cable) output for **Samsung DeX** — specifically built for a rooted **Samsung Galaxy S22 Exynos (`SM-S901B` / `s5e9925`) running Android 12 / One UI 4.1**.
 
 - **Current version:** `v1.0.2-s22-a12` (**Pre-release / Experimental**)

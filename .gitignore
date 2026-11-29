@@ -20,6 +20,7 @@ local.properties
 
 # IDE, OS & tool caches
 .gradle/
+.sdk-cache/
 .idea/
 *.iml
 .vscode/

@@ -1,5 +1,7 @@
 # DeX 120Hz S22
 
+**Bản thử nghiệm 1.1.0:** Trong mục **Màn hình ngoài**, chọn trần Hz và một chế độ do màn hình khai báo. Khởi động Shizuku 13 trở lên để chỉnh độ phân giải, DPI và xoay màn hình ngoài. Các mục **Mặc định** và **Tự xoay** dùng để bỏ thiết lập tùy chỉnh. Tùy chọn trần Hz dùng Root + LSPosed. Kết quả 75 Hz đến từ bản cũ; các chế độ 120–240 Hz và điều khiển màn hình qua Shizuku của bản này cần kiểm chứng trên thiết bị.
+
 [![Build and Verify APK](https://github.com/hangothanhh/DeX120Hz-S22-Exynos/actions/workflows/ci.yml/badge.svg)](https://github.com/hangothanhh/DeX120Hz-S22-Exynos/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/hangothanhh/DeX120Hz-S22-Exynos/actions/workflows/codeql.yml/badge.svg)](https://github.com/hangothanhh/DeX120Hz-S22-Exynos/actions/workflows/codeql.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)

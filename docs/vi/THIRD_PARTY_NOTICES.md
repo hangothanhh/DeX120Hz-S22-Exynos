@@ -8,8 +8,9 @@ Tài liệu này liệt kê toàn bộ dự án tham khảo, giao diện API, c�
 
 ## 1. Runtime & Bundled Dependencies inside APK (`out/DeX120Hz-S22.apk`)
 
-- **Bundled third-party Java/native libraries inside `classes.dex` or `lib/`:** **0 (Không có)**.
-- Ứng dụng chỉ sử dụng API chuẩn của nền tảng Android (`android.*`, `java.*`) và cơ chế reflection/hook tới khung LSPosed được cung cấp sẵn lúc chạy trên thiết bị.
+- [Shizuku API](https://github.com/RikkaApps/Shizuku-API) 13.1.5 gồm api, aidl, shared và provider. [Giấy phép MIT](../../app/src/main/assets/licenses/Shizuku-MIT.txt).
+- [AndroidX Annotation](https://developer.android.com/jetpack/androidx/releases/annotation) 1.3.0. [Giấy phép Apache 2.0](../../app/src/main/assets/licenses/AndroidX-Apache-2.0.txt).
+- Quy trình build đối chiếu SHA-256 cố định của các thư viện tải về. LSPosed được cài riêng trên thiết bị.
 
 ---
 
