@@ -217,5 +217,6 @@ By default, builds sign with a local ephemeral/debug keystore (`debug.keystore`,
 - **Found a bug?** Run **Chạy chẩn đoán → Copy Log** in the app (Serial, IMEI, MAC, private IPs, and Tokens are auto-redacted — still review manually before sharing) and open a [GitHub Issue](https://github.com/hangothanhh/DeX120Hz-S22-Exynos/issues/new/choose).
 - **Want to contribute?** Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md) before opening a Pull Request.
 - **AI Transparency & Compliance:** [AI_CONTRIBUTIONS.md](AI_CONTRIBUTIONS.md) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [LICENSE_AUDIT_REPORT.md](LICENSE_AUDIT_REPORT.md) · [SECURITY_AUDIT_REPORT.md](SECURITY_AUDIT_REPORT.md) · [SBOM (CycloneDX)](SBOM.cdx.json).
+- **Contributor:** [OpenAI Codex](https://github.com/codex) assisted with the CodeQL CI fix, Dependabot grouping, and bilingual attribution. See [AI contributions](AI_CONTRIBUTIONS.md#4-openai-codex-contributions).
 - **License:** [GNU GPL v3.0](LICENSE) · Third-party credits & notices: [NOTICE](NOTICE).
 - **Trademark Disclaimer:** Samsung, Galaxy S22, Samsung DeX, One UI, and Exynos are trademarks of Samsung Electronics Co., Ltd.; Android, Google, and Antigravity are trademarks of Google LLC. This project is independent and not affiliated with or endorsed by either company.

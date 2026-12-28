@@ -229,5 +229,6 @@ Script ký bằng khóa debug nội bộ (`debug.keystore` tự sinh nếu chưa
 - Gặp lỗi? Vui lòng bấm **Chạy chẩn đoán → Copy Log** trong app (log đã tự ẩn Serial, IMEI, MAC, IP nội bộ và Token — nhưng bạn vẫn nên đọc lướt lại trước khi dán) và mở Issue tại [GitHub Issues](https://github.com/hangothanhh/DeX120Hz-S22-Exynos/issues/new/choose).
 - Muốn đóng góp? Đọc [CONTRIBUTING.md](docs/vi/CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) và [SECURITY.md](docs/vi/SECURITY.md) trước khi tạo Pull Request.
 - Minh bạch AI & hồ sơ tuân thủ: [AI_CONTRIBUTIONS.md](docs/vi/AI_CONTRIBUTIONS.md) · [THIRD_PARTY_NOTICES.md](docs/vi/THIRD_PARTY_NOTICES.md) · [LICENSE_AUDIT_REPORT.md](docs/vi/LICENSE_AUDIT_REPORT.md) · [SECURITY_AUDIT_REPORT.md](docs/vi/SECURITY_AUDIT_REPORT.md) · [SBOM (CycloneDX)](SBOM.cdx.json).
+- Đóng góp: [OpenAI Codex](https://github.com/codex) hỗ trợ sửa CI CodeQL, gom nhóm cập nhật Dependabot và ghi nhận đóng góp song ngữ. Xem [chi tiết](docs/vi/AI_CONTRIBUTIONS.md#4-đóng-góp-của-openai-codex).
 - Giấy phép mã nguồn mở: [GNU GPL v3.0](LICENSE) · Ghi công & lưu ý bên thứ ba: [NOTICE](NOTICE).
 - **Tuyên bố nhãn hiệu:** Samsung, Galaxy S22, Samsung DeX, One UI, Exynos là nhãn hiệu của Samsung Electronics Co., Ltd.; Android, Google, Antigravity là nhãn hiệu của Google LLC. Dự án này độc lập và không liên kết hay được bảo trợ bởi các đơn vị trên.
