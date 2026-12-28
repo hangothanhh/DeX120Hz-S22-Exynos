@@ -2,7 +2,7 @@
 
 **Ngôn ngữ / Language:** [English](../../AI_CONTRIBUTIONS.md) | **Tiếng Việt**
 
-Tài liệu này ghi nhận minh bạch phạm vi tham gia của AI (**Google Antigravity**) và phạm vi kiểm chứng thực tế của con người trong dự án **DeX 120Hz S22** (`com.dex120.s22`).
+Tài liệu này ghi nhận phần hỗ trợ của **Google Antigravity** và **OpenAI Codex**, cùng vai trò sở hữu và phạm vi kiểm chứng thực tế của con người trong dự án **DeX 120Hz S22** (`com.dex120.s22`).
 
 ---
 
@@ -10,7 +10,7 @@ Tài liệu này ghi nhận minh bạch phạm vi tham gia của AI (**Google An
 
 - **Công cụ hỗ trợ:** Google Antigravity.
 - **Trạng thái định danh Git:** `ANTIGRAVITY_IDENTITY_UNVERIFIED`.
-- **Chính sách commit trailer:** Các commit mới trên nhánh `main` **KHÔNG** gắn dòng trailer `Co-authored-by`. Toàn bộ commit mang author/committer là chủ sở hữu repository (`hangothanhh <197389458+hangothanhh@users.noreply.github.com>`).
+- **Ghi công Antigravity:** Các commit lịch sử có Antigravity hỗ trợ mang định danh của chủ repository (`hangothanhh <197389458+hangothanhh@users.noreply.github.com>`), không gắn co-author AI chưa xác minh. Đóng góp mới của Codex được ghi nhận riêng bên dưới.
 - **Lý do kỹ thuật và quản trị:**
   - Địa chỉ email `antigravity@google.com` khi kiểm tra qua GitHub API ánh xạ tới một tài khoản người dùng phổ thông không xác minh là `antigravity-google-bot` (GitHub user ID `358880572`, `type: User`, tạo ngày `2026-11-19T19:48:38Z`, không có hồ sơ/xác thực chính thức từ Google).
   - Tài khoản `gemini-code-assist[bot]` (ID `176961590`) là một GitHub App khác, không phải Antigravity và không được sử dụng trong dự án này.
@@ -43,6 +43,15 @@ Google Antigravity tham gia hỗ trợ các hạng mục sau dưới yêu cầu,
 
 ---
 
-## 4. Tuyên bố không bảo trợ (Non-Endorsement)
+## 4. Đóng góp của OpenAI Codex
+
+- **Công cụ AI hỗ trợ lập trình:** [OpenAI Codex](https://openai.com/codex/) · [Hồ sơ GitHub chính thức](https://github.com/codex) (GitHub user ID `267193182`).
+- **Ghi công trong Git:** Các thay đổi mới do Codex viết dùng định danh `Codex <267193182+codex@users.noreply.github.com>`, được GitHub ánh xạ tới `codex`. `hangothanhh` tiếp tục là người duy trì và chủ sở hữu dự án.
+- **Phạm vi:** Chẩn đoán lỗi lệch phiên bản CodeQL trong PR Dependabot #2 và #3, đồng bộ mọi bước CodeQL về SHA của v4.39.5, gom nhóm cập nhật phiên bản và bảo mật CodeQL, bổ sung ghi nhận đóng góp song ngữ.
+- **Kiểm chứng:** Kết quả xác minh được ghi trong pull request đi kèm. Thay đổi CI và tài liệu này không bổ sung tuyên bố tương thích hay kiểm chứng phần cứng mới.
+
+## 5. Tuyên bố không bảo trợ (Non-Endorsement)
 
 Google LLC và nhóm phát triển Google Antigravity không kiểm toán độc lập, không chịu trách nhiệm pháp lý và không bảo trợ cho repository này hoặc các bản phát hành APK của dự án. Người dùng tự chịu toàn bộ rủi ro khi cài đặt công cụ Root / LSPosed vào tiến trình hệ thống (`system_server`, `com.sec.android.sdhms`).
+
+Việc ghi công Codex mô tả phần hỗ trợ của công cụ, không hàm ý OpenAI đã kiểm toán độc lập, tài trợ hoặc bảo trợ dự án.

@@ -12,11 +12,17 @@ from Google Antigravity under human review and direction by the repository
 owner (`hangothanhh`).
 
 Identity & Git Attribution Status: ANTIGRAVITY_IDENTITY_UNVERIFIED.
-No `Co-authored-by` trailer is attached to commits because no verified
+No Antigravity `Co-authored-by` trailer is attached to commits because no verified
 official Git author email exists for Google Antigravity (`antigravity@google.com`
 maps on GitHub to an unverified regular user account `antigravity-google-bot`,
 and `gemini-code-assist[bot]` is an unrelated GitHub App). Full scope and
 verification boundaries are documented in `AI_CONTRIBUTIONS.md`.
+
+OpenAI Codex (https://github.com/codex, GitHub user ID 267193182) assisted
+with the CodeQL version synchronization, Dependabot grouping, and bilingual
+contribution records. New Codex-authored commits use the GitHub identity
+Codex <267193182+codex@users.noreply.github.com>. This attribution does not
+imply an independent OpenAI audit, sponsorship, or endorsement.
 
 Human verification of 75Hz Samsung DeX output was previously performed on a
 single Samsung Galaxy S22 Exynos (SM-S901B, Android 12 / One UI 4.1) device

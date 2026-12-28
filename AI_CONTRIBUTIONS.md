@@ -2,7 +2,7 @@
 
 **Language:** **English** | [Tiếng Việt](docs/vi/AI_CONTRIBUTIONS.md)
 
-This document transparently discloses the scope of AI assistance (**Google Antigravity**) versus human ownership and real-hardware verification in **DeX 120Hz S22** (`com.dex120.s22`).
+This document records assistance from **Google Antigravity** and **OpenAI Codex**, alongside human ownership and real-hardware verification in **DeX 120Hz S22** (`com.dex120.s22`).
 
 ---
 
@@ -10,7 +10,7 @@ This document transparently discloses the scope of AI assistance (**Google Antig
 
 - **AI Assistant:** Google Antigravity.
 - **Git Identity Status:** `ANTIGRAVITY_IDENTITY_UNVERIFIED`.
-- **Commit Trailer Policy:** Commits on `main` do **NOT** include `Co-authored-by` trailers. All commits carry only the repository owner's author/committer identity (`hangothanhh <197389458+hangothanhh@users.noreply.github.com>`).
+- **Antigravity Attribution:** Historical Antigravity-assisted commits carry the repository owner's identity (`hangothanhh <197389458+hangothanhh@users.noreply.github.com>`) without unverified AI co-author trailers. Codex attribution for new work is recorded separately below.
 - **Technical & Governance Rationale:**
   - Checking `antigravity@google.com` via the GitHub API revealed that GitHub maps that email to an unverified regular user account named `antigravity-google-bot` (GitHub user ID `358880572`, `type: User`, created `2026-11-19T19:48:38Z`, lacking any profile bio or official Google verification).
   - The separate account `gemini-code-assist[bot]` (ID `176961590`) belongs to another GitHub App and was never used in this repository.
@@ -41,6 +41,15 @@ This document transparently discloses the scope of AI assistance (**Google Antig
 
 ---
 
-## 4. Non-Endorsement Statement
+## 4. OpenAI Codex Contributions
+
+- **AI Coding Assistant:** [OpenAI Codex](https://openai.com/codex/) · [official GitHub profile](https://github.com/codex) (GitHub user ID `267193182`).
+- **Git Attribution:** New Codex-authored changes use `Codex <267193182+codex@users.noreply.github.com>`, which GitHub maps to `codex`. `hangothanhh` remains the project maintainer and owner.
+- **Scope:** Diagnosed the CodeQL version mismatch in Dependabot pull requests #2 and #3, synchronized all CodeQL steps to the SHA for v4.39.5, grouped future CodeQL version and security updates, and added bilingual contribution records.
+- **Verification:** Validation results are recorded in the accompanying pull request. This CI and documentation change makes no new device compatibility or hardware verification claims.
+
+## 5. Non-Endorsement Statement
 
 Google LLC and the Google Antigravity team have not independently audited, do not warrant, and do not endorse this repository or its APK releases. Users assume full responsibility when installing Root / LSPosed system hooks into `system_server` and `com.sec.android.sdhms`.
+
+Codex attribution records tooling assistance and does not imply an independent OpenAI audit, sponsorship, or endorsement.
