@@ -8,6 +8,13 @@ Mọi thay đổi đáng chú ý của dự án **DeX 120Hz S22** (`com.dex120.s
 
 ## [Unreleased]
 
+### Added
+- Thêm chỉnh độ phân giải, DPI và xoay màn hình ngoài qua Shizuku.
+- Thêm bộ chọn mục tiêu Hz cho module LSPosed trên S22 Exynos.
+
+### Fixed
+- Có thể hạ Hz từ chế độ hiện tại. Module chỉ chọn trong các chế độ màn hình báo hỗ trợ ở cùng độ phân giải. Kết quả 75 Hz đã công bố thuộc bản trước.
+
 ---
 
 ## [v1.0.2-s22-a12] - 2026-11-23 (Pre-release)

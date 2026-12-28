@@ -4,6 +4,7 @@
 package com.dex120.s22;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -51,11 +52,13 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
     private Button mDiagButton;
     private String mLastDiagText = "";
     private volatile boolean mHasRoot = false;
+    private ShizukuDisplayControls mDisplayControls;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         mDisplayManager = (DisplayManager) getSystemService(Context.DISPLAY_SERVICE);
+        mDisplayControls = new ShizukuDisplayControls(this);
         setContentView(buildUi());
         refreshAllStatus();
     }
@@ -79,6 +82,7 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
 
     @Override
     protected void onDestroy() {
+        mDisplayControls.close();
         mExecutor.shutdownNow();
         super.onDestroy();
     }
@@ -208,13 +212,14 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
         addSettingToggle(hookCard, "Hook 2: Chặn khóa 60Hz toàn cục",
                 "Bỏ qua acquireLowRefreshRateToken của DeX HardwareManager", ModuleStatus.KEY_BLOCK_TOKEN, 1);
         addSettingToggle(hookCard, "Hook 3: Mở khóa DisplayModeDirector",
-                "Nâng baseModeId & RefreshRateRange màn ngoài lên 120Hz", ModuleStatus.KEY_UNLOCK_MODES, 1);
+                "Chọn chế độ mà màn hình báo hỗ trợ theo trần Hz bên dưới", ModuleStatus.KEY_UNLOCK_MODES, 1);
         addSettingToggle(hookCard, "Hook 4: Đồng bộ Hz vào DeX VirtualDisplay",
                 "Cập nhật VirtualDisplay 'Desktop' khớp Hz thật màn ngoài", ModuleStatus.KEY_SYNC_VIRTUAL, 1);
         addSettingToggle(hookCard, "Test Mode (màn 60Hz): Ép Desktop 120Hz",
                 "Chỉ dùng để test VirtualDisplay báo 120Hz khi chưa có màn 120Hz (tắt khi dùng thật)",
                 ModuleStatus.KEY_FORCE_VIRTUAL_120, 0);
         root.addView(hookCard);
+        addExternalDisplayCard(root);
 
         // Card 5: Diagnostics
         LinearLayout diagCard = makeCard();
@@ -266,6 +271,63 @@ public class MainActivity extends Activity implements DisplayManager.DisplayList
 
         root.addView(diagCard);
         return scroll;
+    }
+
+    private void addExternalDisplayCard(LinearLayout root) {
+        LinearLayout card = makeCard();
+        card.addView(makeSectionTitle("Màn hình ngoài"));
+        card.addView(makeMutedNote(
+                "Trần Hz dùng module LSPosed và quyền root. Các mức từ 120 Hz cần kiểm tra trên màn hình và cáp thực tế."));
+        Button hzButton = makeButton("Trần tần số quét DeX", ACCENT_BLUE);
+        hzButton.setOnClickListener(v -> {
+            int[] rates = {60, 75, 90, 120, 144, 165, 240};
+            String[] labels = new String[rates.length];
+            int current = Settings.Global.getInt(getContentResolver(), ModuleStatus.KEY_TARGET_HZ, 120);
+            for (int i = 0; i < rates.length; i++) {
+                labels[i] = rates[i] + " Hz" + (current == rates[i] ? " (đang đặt)" : "");
+            }
+            new AlertDialog.Builder(this).setTitle("Trần Hz của màn hình ngoài")
+                    .setItems(labels, (dialog, i) -> runRootAction("Đang đặt trần Hz…",
+                            () -> RootShell.putGlobalInt(ModuleStatus.KEY_TARGET_HZ, rates[i]),
+                            "Đã lưu " + rates[i] + " Hz. Kiểm tra Hz thực tế trong trạng thái màn hình."))
+                    .setNegativeButton("Hủy", null).show();
+        });
+        card.addView(hzButton);
+        card.addView(makeMutedNote("Độ phân giải, DPI và xoay qua Shizuku. Hãy khởi động Shizuku 13 trở lên trước."));
+        addDisplayOptions(card, "Độ phân giải", DisplayAction.SIZE,
+                new String[]{"1280×720", "1920×1080", "2560×1440", "3840×2160", "Mặc định"},
+                new String[]{"1280x720", "1920x1080", "2560x1440", "3840x2160", "reset"});
+        addDisplayOptions(card, "Mật độ DPI", DisplayAction.DENSITY,
+                new String[]{"120", "160", "240", "320", "Mặc định"},
+                new String[]{"120", "160", "240", "320", "reset"});
+        addDisplayOptions(card, "Xoay màn hình", DisplayAction.ROTATION,
+                new String[]{"0°", "90°", "180°", "270°", "Tự xoay"},
+                new String[]{"0", "1", "2", "3", "free"});
+        root.addView(card);
+    }
+
+    private void addDisplayOptions(LinearLayout card, String title, DisplayAction action,
+                                   String[] labels, String[] values) {
+        Button button = makeButton(title, ACCENT_SLATE);
+        button.setOnClickListener(v -> {
+            Display[] external = mDisplayManager.getDisplays(DisplayManager.DISPLAY_CATEGORY_PRESENTATION);
+            if (external.length == 0) {
+                toast("Hãy kết nối màn hình ngoài.");
+                return;
+            }
+            String[] names = new String[external.length];
+            for (int i = 0; i < names.length; i++) {
+                names[i] = external[i].getName() + " (ID " + external[i].getDisplayId() + ")";
+            }
+            new AlertDialog.Builder(this).setTitle("Chọn màn hình ngoài")
+                    .setItems(names, (dialog, displayIndex) ->
+                            new AlertDialog.Builder(this).setTitle(title)
+                                    .setItems(labels, (options, i) ->
+                                            mDisplayControls.apply(external[displayIndex], action, values[i]))
+                                    .setNegativeButton("Hủy", null).show())
+                    .setNegativeButton("Hủy", null).show();
+        });
+        card.addView(button);
     }
 
     private void refreshAllStatus() {

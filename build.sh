@@ -110,13 +110,18 @@ UNALIGNED_APK="$BUILD_DIR/unaligned.apk"
   "$RES_ZIP"
 
 echo "[4/7] Compiling app + Xposed module classes..."
+"$PYTHON_BIN" "$ROOT/scripts/resolve_android_libs.py"
+RUNTIME_CLASSES="$BUILD_DIR/android-runtime"
+RUNTIME_JAR="$BUILD_DIR/android-runtime.jar"
+"$JAR" cf "$RUNTIME_JAR" -C "$RUNTIME_CLASSES" .
+APP_CLASSPATH="$ANDROID_JAR:$STUBS_JAR:$RUNTIME_JAR"
 APP_SOURCES=()
 while IFS= read -r line; do
   APP_SOURCES+=("$line")
 done < <(find "$ROOT/app/src/main/java" "$BUILD_DIR/gen" -type f -name "*.java" | sort)
-"$JAVAC" --release 11 -encoding UTF-8 -cp "$ANDROID_JAR:$STUBS_JAR" -d "$BUILD_DIR/classes" "${APP_SOURCES[@]}"
+"$JAVAC" --release 11 -encoding UTF-8 -cp "$APP_CLASSPATH" -d "$BUILD_DIR/classes" "${APP_SOURCES[@]}"
 APP_JAR="$BUILD_DIR/app-classes.jar"
-"$JAR" cf "$APP_JAR" -C "$BUILD_DIR/classes" .
+"$JAR" cf "$APP_JAR" -C "$BUILD_DIR/classes" . -C "$RUNTIME_CLASSES" .
 
 echo "[5/7] Converting classes to classes.dex with d8 (excluding Xposed stubs)..."
 "$D8" --min-api 31 --lib "$ANDROID_JAR" --output "$BUILD_DIR/dex" "$APP_JAR"

@@ -299,15 +299,14 @@ public final class DisplayModeHook {
 
             if (bestMode.getModeId() != currentBase.getModeId()) {
                 Config.setFieldSafe(specs, "baseModeId", Integer.valueOf(bestMode.getModeId()));
-                Config.log("Upgraded external display " + displayId + " baseModeId: "
+                Config.log("Selected external display " + displayId + " baseModeId: "
                         + currentBase.getModeId() + " (" + currentBase.getPhysicalWidth() + "x"
                         + currentBase.getPhysicalHeight() + "@"
                         + currentBase.getRefreshRate() + "Hz) -> "
                         + bestMode.getModeId() + " (@" + bestMode.getRefreshRate() + "Hz)");
             }
 
-            float desiredMax = Math.max(bestMode.getRefreshRate(), Math.min(targetCap, 120f));
-            applySpecRanges(specs, desiredMax, false, true);
+            applySpecRanges(specs, bestMode.getRefreshRate(), false, true);
         } catch (Throwable t) {
             Config.logError("Error in DisplayModeHook.getDesiredDisplayModeSpecs", t);
         }
@@ -322,7 +321,7 @@ public final class DisplayModeHook {
             return;
         }
 
-        Display.Mode bestMode = findHighestModeSameRes(modes, currentBase, (float) Config.getTargetHz());
+        Display.Mode bestMode = findHighestModeSameRes(modes, currentBase, 120f);
         if (bestMode.getRefreshRate() <= 60.5f) {
             return;
         }
@@ -353,16 +352,20 @@ public final class DisplayModeHook {
             Display.Mode[] modes, Display.Mode currentBase, float targetCap) {
         int targetW = currentBase.getPhysicalWidth();
         int targetH = currentBase.getPhysicalHeight();
-        Display.Mode bestMode = currentBase;
+        Display.Mode bestMode = null;
+        Display.Mode lowestMode = currentBase;
         for (Display.Mode m : modes) {
             if (m != null && m.getPhysicalWidth() == targetW && m.getPhysicalHeight() == targetH) {
                 float hz = m.getRefreshRate();
-                if (hz <= targetCap + 1f && hz > bestMode.getRefreshRate() + 0.5f) {
+                if (hz < lowestMode.getRefreshRate()) {
+                    lowestMode = m;
+                }
+                if (hz <= targetCap + 0.05f && (bestMode == null || hz > bestMode.getRefreshRate())) {
                     bestMode = m;
                 }
             }
         }
-        return bestMode;
+        return bestMode == null ? lowestMode : bestMode;
     }
 
     private static void applySpecRanges(
@@ -372,9 +375,9 @@ public final class DisplayModeHook {
         if (exactPrimary) {
             lockRangeExact(primaryRange, targetHz);
         } else {
-            unlockRange(primaryRange, targetHz, logUnlock);
+            setExternalRange(primaryRange, targetHz, logUnlock);
         }
-        unlockRange(Config.getFieldSafe(specs, "appRequestRefreshRateRange"), targetHz, logUnlock);
+        updateAppRange(Config.getFieldSafe(specs, "appRequestRefreshRateRange"), targetHz, exactPrimary, logUnlock);
 
         // Android 14+ defensive fallback if ever present:
         Object primary = Config.getFieldSafe(specs, "primary");
@@ -385,14 +388,34 @@ public final class DisplayModeHook {
                 lockRangeExact(phys, targetHz);
                 lockRangeExact(rend, targetHz);
             } else {
-                unlockRange(phys, targetHz, logUnlock);
-                unlockRange(rend, targetHz, logUnlock);
+                setExternalRange(phys, targetHz, logUnlock);
+                setExternalRange(rend, targetHz, logUnlock);
             }
         }
         Object appRequest = Config.getFieldSafe(specs, "appRequest");
         if (appRequest != null) {
-            unlockRange(Config.getFieldSafe(appRequest, "physical"), targetHz, logUnlock);
-            unlockRange(Config.getFieldSafe(appRequest, "render"), targetHz, logUnlock);
+            updateAppRange(Config.getFieldSafe(appRequest, "physical"), targetHz, exactPrimary, logUnlock);
+            updateAppRange(Config.getFieldSafe(appRequest, "render"), targetHz, exactPrimary, logUnlock);
+        }
+    }
+
+    private static void updateAppRange(Object range, float targetHz, boolean internal, boolean logChange) {
+        if (internal) {
+            unlockRange(range, targetHz, logChange);
+        } else {
+            setExternalRange(range, targetHz, logChange);
+        }
+    }
+
+    private static void setExternalRange(Object range, float rate, boolean logChange) {
+        if (range == null || !Float.isFinite(rate) || rate <= 0f) return;
+        float min = Config.getFloatFieldSafe(range, "min", 0f);
+        float max = Config.getFloatFieldSafe(range, "max", 0f);
+        if (min > rate) Config.setFieldSafe(range, "min", Float.valueOf(rate));
+        if (Math.abs(max - rate) > 0.01f) {
+            Config.setFieldSafe(range, "max", Float.valueOf(rate));
+            if (logChange) Config.logOnce("range_" + max + "_" + rate,
+                    "Updated external refresh rate max: " + max + " -> " + rate);
         }
     }
 

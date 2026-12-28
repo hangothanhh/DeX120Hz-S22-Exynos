@@ -107,14 +107,19 @@ Invoke-Checked $Aapt2 @(
 )
 
 Write-Host "[4/7] Compiling app + Xposed module classes..."
+Invoke-Checked "python" @((Join-Path $Root "scripts\resolve_android_libs.py"))
+$RuntimeClasses = Join-Path $BuildDir "android-runtime"
+$RuntimeJar = Join-Path $BuildDir "android-runtime.jar"
+Invoke-Checked $Jar @("cf", $RuntimeJar, "-C", $RuntimeClasses, ".")
+$AppClasspath = @($AndroidJar, $StubsJar, $RuntimeJar) -join [IO.Path]::PathSeparator
 $AppSources = @(
     Get-ChildItem -Path (Join-Path $Root "app\src\main\java") -Recurse -Filter "*.java" | Select-Object -ExpandProperty FullName
     Get-ChildItem -Path (Join-Path $BuildDir "gen") -Recurse -Filter "*.java" | Select-Object -ExpandProperty FullName
 )
-Invoke-Checked $Javac (@("--release", "11", "-encoding", "UTF-8", "-cp", "$AndroidJar;$StubsJar", "-d", (Join-Path $BuildDir "classes")) + $AppSources)
+Invoke-Checked $Javac (@("--release", "11", "-encoding", "UTF-8", "-cp", $AppClasspath, "-d", (Join-Path $BuildDir "classes")) + $AppSources)
 
 $AppJar = Join-Path $BuildDir "app-classes.jar"
-Invoke-Checked $Jar @("cf", $AppJar, "-C", (Join-Path $BuildDir "classes"), ".")
+Invoke-Checked $Jar @("cf", $AppJar, "-C", (Join-Path $BuildDir "classes"), ".", "-C", $RuntimeClasses, ".")
 
 Write-Host "[5/7] Converting classes to classes.dex with d8 (excluding Xposed stubs)..."
 Invoke-Checked $D8 @("--min-api", "31", "--lib", $AndroidJar, "--output", (Join-Path $BuildDir "dex"), $AppJar)

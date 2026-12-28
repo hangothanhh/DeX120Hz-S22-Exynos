@@ -2,8 +2,10 @@
 // Copyright (c) 2026 hangothanhh
 
 import com.dex120.s22.ModuleStatus;
+import com.dex120.s22.DisplayAction;
 import com.dex120.s22.xposed.Config;
 import com.dex120.s22.xposed.DpSysfsHook;
+import java.util.Arrays;
 
 public final class HookLogicTest {
     private static class ParentFixture {
@@ -63,7 +65,24 @@ public final class HookLogicTest {
         // 6. ModuleStatus default
         assertFalse(ModuleStatus.isActive(), "ModuleStatus default false without Xposed");
 
+        assertEquals(Arrays.asList("/system/bin/wm", "size", "reset", "-d", "2"),
+                Arrays.asList(DisplayAction.SIZE.arguments(2, "reset")), "reset targets the selected display");
+        assertEquals(Arrays.asList("/system/bin/wm", "user-rotation", "-d", "2", "lock", "3"),
+                Arrays.asList(DisplayAction.ROTATION.arguments(2, "3")), "Android 12 rotation command");
+        assertRejected(() -> DisplayAction.DENSITY.arguments(0, "240"), "built-in display");
+        assertRejected(() -> DisplayAction.SIZE.arguments(2, "1920x1080;id"), "malformed resolution");
+        assertRejected(() -> DisplayAction.DENSITY.arguments(2, "0"), "invalid density");
+
         System.out.println("[OK] HookLogicTest: all pure-Java hook, DP mask, Hz clamp, and reflection checks passed");
+    }
+
+    private static void assertRejected(Runnable operation, String label) {
+        try {
+            operation.run();
+        } catch (IllegalArgumentException expected) {
+            return;
+        }
+        throw new AssertionError("Expected rejection: " + label);
     }
 
     private static void assertEquals(Object expected, Object actual, String label) {

@@ -8,6 +8,13 @@ All notable changes to **DeX 120Hz S22** (`com.dex120.s22`) are documented in th
 
 ## [Unreleased]
 
+### Added
+- Added Shizuku controls for resolution, density, and rotation on a selected external display.
+- Added a refresh-rate target selector for the S22 Exynos LSPosed module.
+
+### Fixed
+- The external mode selector can now lower the active refresh rate and keeps its range within modes reported at the active resolution. Existing 75 Hz hardware results apply to an earlier build.
+
 ---
 
 ## [v1.0.2-s22-a12] - 2026-11-23 (Pre-release)
